@@ -272,6 +272,22 @@ function initGalleryFiltersAndLightbox() {
       });
     });
 
+    document.querySelectorAll('.cert-lightbox-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-img');
+        const caption = trigger.getAttribute('data-caption');
+        if (src) {
+          lightboxImg.src = src;
+          lightboxImg.alt = caption || 'Gowsi Makeover Certificate — S. Gowsalya';
+          if (lightboxCaption) {
+            lightboxCaption.textContent = caption || 'Gowsi Makeover — S. Gowsalya';
+          }
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
     const closeLightbox = () => {
       lightbox.classList.remove('active');
       document.body.style.overflow = '';

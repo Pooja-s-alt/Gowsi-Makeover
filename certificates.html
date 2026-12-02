@@ -191,13 +191,6 @@
         </p>
       </div>
 
-      <!-- Filter Tabs -->
-      <div class="cert-filters" role="tablist" aria-label="Filter Credentials">
-        <button class="cert-filter-btn active" data-cert-filter="all" type="button">All Credentials (6)</button>
-        <button class="cert-filter-btn" data-cert-filter="certificate" type="button">Official Certificates (3)</button>
-        <button class="cert-filter-btn" data-cert-filter="ceremony" type="button">Award &amp; Convocation Moments (3)</button>
-      </div>
-
       <!-- 2-Column Editorial Certificates Grid -->
       <div class="cert-grid">
 
@@ -681,27 +674,6 @@
   <script src="js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Certificate Category Filters
-      const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
-      const certCards = document.querySelectorAll('.cert-card');
-
-      certFilterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          certFilterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-cert-filter');
-
-          certCards.forEach(card => {
-            const category = card.getAttribute('data-cert-category');
-            if (filter === 'all' || category === filter) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
-
       // Certificate Fullscreen Lightbox
       const lightbox = document.getElementById('certLightbox');
       if (lightbox) {

@@ -776,7 +776,7 @@ ul {
   width: 100%;
   border-radius: var(--radius-arch);
   overflow: hidden;
-  background: #E8E3DC;
+  background: #000000;
   box-shadow: 
     0 25px 60px -15px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(197, 163, 104, 0.4),

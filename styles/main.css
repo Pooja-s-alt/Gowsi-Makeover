@@ -88,7 +88,7 @@ body {
   color: var(--color-text-body);
   background-color: var(--color-cream-base);
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -595,7 +595,7 @@ ul {
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: 92vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -603,9 +603,11 @@ ul {
     radial-gradient(ellipse at 85% 30%, rgba(197, 163, 104, 0.15) 0%, transparent 55%),
     radial-gradient(ellipse at 15% 75%, rgba(63, 80, 60, 0.45) 0%, transparent 60%),
     linear-gradient(145deg, #1A2218 0%, #2A3628 50%, #1D261B 100%);
-  padding-top: calc(108px + 2.5rem);
-  padding-bottom: 4rem;
-  overflow: hidden;
+  padding-top: 104px;
+  padding-bottom: 1.5rem;
+  overflow-x: clip;
+  overflow-y: hidden;
+  border-bottom: 1px solid rgba(197, 163, 104, 0.25);
 }
 
 .hero-bg-glow {
@@ -622,9 +624,10 @@ ul {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: 3.5rem;
+  gap: 2rem;
+  width: 100%;
   position: relative;
   z-index: 1;
 }
@@ -635,6 +638,10 @@ ul {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  min-width: 0;
+  padding-bottom: 0;
+  position: relative;
+  z-index: 3;
 }
 
 /* Badge pill */
@@ -666,11 +673,11 @@ ul {
 /* Hero Title */
 .hero-title {
   font-family: var(--font-serif-display);
-  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.14;
   color: var(--color-cream-light);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.1rem;
   letter-spacing: -0.01em;
 }
 
@@ -686,11 +693,11 @@ ul {
 
 /* Hero Description */
 .hero-description {
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.7;
   color: rgba(250, 248, 243, 0.85);
   max-width: 540px;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.6rem;
   font-weight: 400;
 }
 
@@ -704,17 +711,17 @@ ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
 }
 
 /* Trust Badges below CTA */
 .hero-trust-badges {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
   flex-wrap: wrap;
-  padding-top: 1.5rem;
+  padding-top: 1.1rem;
   border-top: 1px solid rgba(197, 163, 104, 0.25);
   width: 100%;
 }
@@ -740,79 +747,125 @@ ul {
   background: rgba(197, 163, 104, 0.35);
 }
 
-/* RIGHT COLUMN: Visual Frame with Full Photo */
+/* RIGHT COLUMN: Scroll-Controlled Transparent Founder Character Stage */
 .hero-visual {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
   width: 100%;
 }
 
-.hero-image-wrapper {
+.hero-character-stage {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 560px;
+  height: clamp(390px, 60vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
 }
 
-/* Decorative backdrop offset border */
-.hero-image-backdrop {
+.hero-character-aura {
   position: absolute;
-  inset: -14px -14px 14px 14px;
-  border: 1.5px solid rgba(197, 163, 104, 0.4);
-  border-radius: var(--radius-arch);
-  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(197, 163, 104, 0.22) 0%,
+    rgba(63, 80, 60, 0.28) 45%,
+    rgba(26, 34, 24, 0) 72%
+  );
+  filter: blur(28px);
   pointer-events: none;
-  transition: transform var(--transition-smooth);
+  z-index: 0;
 }
 
-.hero-image-wrapper:hover .hero-image-backdrop {
-  transform: translate(4px, 4px);
+.hero-canvas-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 100%;
+  width: auto;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Main Photo Frame — Arch styling showing the full 1:1 image */
-.hero-image-frame {
-  position: relative;
-  z-index: 1;
+.hero-character-canvas {
   width: 100%;
-  border-radius: var(--radius-arch);
-  overflow: hidden;
-  background: #000000;
-  box-shadow: 
-    0 25px 60px -15px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(197, 163, 104, 0.4),
-    0 0 35px rgba(197, 163, 104, 0.15);
-  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
-}
-
-.hero-image-frame:hover {
-  transform: translateY(-6px);
-  box-shadow: 
-    0 35px 70px -15px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(197, 163, 104, 0.6),
-    0 0 45px rgba(197, 163, 104, 0.25);
-}
-
-.hero-image-frame img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
+  height: 100%;
   display: block;
-  border-radius: inherit;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
 }
 
-.hero-image-frame:hover img {
-  transform: scale(1.02);
+.hero-character-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-canvas-fallback {
+  display: none;
+  width: auto;
+  height: 92%;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-arch);
+  border: 1px solid rgba(197, 163, 104, 0.45);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+}
+
+.hero-canvas-fallback.is-visible {
+  display: block;
+}
+
+.hero-canvas-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+
+.hero-canvas-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-loader-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(197, 163, 104, 0.22);
+  border-top-color: var(--color-gold-main);
+  animation: heroSpin 0.85s linear infinite;
+}
+
+@keyframes heroSpin {
+  to { transform: rotate(360deg); }
 }
 
 /* Floating Happy Clients Card */
 .hero-floating-card {
   position: absolute;
-  bottom: 25px;
-  left: -25px;
-  z-index: 3;
+  bottom: 28px;
+  left: -10px;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -868,11 +921,11 @@ ul {
 /* Rotating Seal Badge */
 .hero-seal-badge {
   position: absolute;
-  top: -20px;
-  right: -20px;
+  top: 12px;
+  right: 0;
   width: 110px;
   height: 110px;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3535,14 +3588,18 @@ textarea.form-control {
    ========================================================================== */
 @media (max-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
     text-align: center;
   }
   .hero-content {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-bottom: 0;
+  }
+  .hero-character-stage {
+    height: clamp(300px, 40svh, 420px);
   }
   .hero-description {
     margin-left: auto;
@@ -3636,10 +3693,6 @@ textarea.form-control {
   .booking-form-content {
     padding: 2.5rem 1.5rem;
   }
-  .hero-floating-card {
-    left: 0;
-    bottom: -15px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -3676,27 +3729,49 @@ textarea.form-control {
   }
 
   .hero-section {
-    padding-top: calc(90px + 2rem);
-    padding-bottom: 3.5rem;
-    min-height: auto;
+    padding-top: calc(88px + 1rem);
+    padding-bottom: 1rem;
+    min-height: 100svh;
   }
 
-  .hero-image-wrapper {
-    max-width: 360px;
+  .hero-badge-pill {
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.95rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 6vw, 2.5rem);
+    margin-bottom: 0.7rem;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .hero-actions {
+    gap: 0.75rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-character-stage {
+    height: clamp(250px, 35svh, 340px);
+    max-width: 440px;
     margin: 0 auto;
   }
 
   .hero-seal-badge {
-    width: 90px;
-    height: 90px;
-    top: -12px;
-    right: -10px;
+    width: 82px;
+    height: 82px;
+    top: 4px;
+    right: 4px;
   }
 
   .hero-floating-card {
-    left: 5px;
-    bottom: -15px;
-    padding: 0.65rem 1rem;
+    left: 4px;
+    bottom: 14px;
+    padding: 0.55rem 0.9rem;
   }
 
   .floating-card-icon {
@@ -3741,19 +3816,19 @@ textarea.form-control {
   }
 
   .hero-section {
-    padding-top: calc(72px + 1.5rem);
-    padding-bottom: 3rem;
+    padding-top: calc(70px + 1rem);
+    padding-bottom: 0;
   }
 
-  .hero-image-wrapper {
-    max-width: 310px;
+  .hero-character-stage {
+    height: clamp(250px, 36svh, 320px);
   }
 
   .hero-seal-badge {
-    width: 78px;
-    height: 78px;
-    top: -10px;
-    right: -8px;
+    width: 68px;
+    height: 68px;
+    top: 0;
+    right: 0;
   }
 
   .hero-seal-badge svg text {
@@ -3761,8 +3836,18 @@ textarea.form-control {
   }
 
   .hero-floating-card {
-    left: -5px;
-    bottom: -15px;
+    left: 0;
+    bottom: 10px;
+    padding: 0.45rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .hero-floating-card .card-title {
+    font-size: 0.88rem;
+  }
+
+  .hero-floating-card .card-subtitle {
+    font-size: 0.64rem;
   }
 }
 

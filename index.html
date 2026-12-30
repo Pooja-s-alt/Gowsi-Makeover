@@ -155,14 +155,30 @@
         </div>
       </div>
 
-      <!-- Right Column: Visual Frame with Full Bridal Photo -->
+      <!-- Right Column: Scroll-Controlled Animated Gowsalya Character -->
       <div class="hero-visual">
-        <div class="hero-image-wrapper">
-          <div class="hero-image-backdrop"></div>
+        <div class="hero-character-stage" id="heroCharacterStage">
+          <div class="hero-character-aura" aria-hidden="true"></div>
 
-          <div class="hero-image-frame">
-            <img src="assets/images/gowsi_logo.jpg"
-              alt="Gowsi Makeover — Beauty &amp; Studio — Professional Makeup Artist" loading="eager" id="heroMainImg">
+          <div class="hero-canvas-wrapper">
+            <canvas
+              id="heroCharacterCanvas"
+              class="hero-character-canvas"
+              width="1280"
+              height="720"
+              role="img"
+              aria-label="S. Gowsalya demonstrating bridal makeup artistry with brush and mirror"
+            ></canvas>
+            <img
+              src="assets/images/gowsi_logo.jpg"
+              alt="Gowsi Makeover — Beauty &amp; Studio — Professional Makeup Artist"
+              class="hero-canvas-fallback"
+              id="heroCanvasFallback"
+            >
+          </div>
+
+          <div class="hero-canvas-loader" id="heroCanvasLoader" aria-hidden="true">
+            <span class="hero-loader-ring"></span>
           </div>
 
           <!-- Floating Client Count Card -->
@@ -3640,8 +3656,11 @@
   </button>
 
   <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/cms-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/hero-scroll-animation.js"></script>
 </body>
 
 </html>
